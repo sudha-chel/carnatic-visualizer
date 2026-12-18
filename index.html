@@ -36,6 +36,24 @@
       background: #475569;
     }
 
+    /* Ensure high-contrast readable dropdown options across OS browsers */
+    select#ragaSelect {
+      color-scheme: dark;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    select#ragaSelect optgroup {
+      background-color: #090a0f;
+      color: #fbbf24;
+      font-weight: 700;
+      font-style: normal;
+    }
+    select#ragaSelect option {
+      background-color: #0f172a;
+      color: #f1f5f9;
+      padding: 6px 10px;
+    }
+
     /* Glow utilities */
     .glow-green {
       box-shadow: 0 0 25px -4px rgba(52, 211, 153, 0.45);
@@ -68,25 +86,16 @@
   <!-- =========================================================================
        HEADER & NAVIGATION
        ========================================================================= -->
-  <header class="w-full border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md sticky top-0 z-40 px-4 lg:px-8 py-3 flex items-center justify-between">
+  <header class="w-full border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md sticky top-0 z-40 px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center space-x-3">
       <!-- Tanpura / Tambura Musical Instrument Icon -->
       <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-600 via-amber-500 to-yellow-400 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 p-1.5" title="Acoustic Tanpura Drone">
         <svg viewBox="0 0 64 64" fill="none" class="w-full h-full text-slate-950" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Tanpura Resonator (Gourd / Toomba) -->
           <ellipse cx="32" cy="46" rx="14" ry="13" fill="currentColor" fill-opacity="0.9" stroke="currentColor" stroke-width="2"/>
           <ellipse cx="32" cy="47" rx="9" ry="8" fill="#f59e0b" stroke="currentColor" stroke-width="1.2"/>
-          
-          <!-- Bridge (Javari / Kudirai) -->
           <line x1="26" y1="46" x2="38" y2="46" stroke="#090a0f" stroke-width="2.5"/>
-          
-          <!-- Long Dandi / Neck -->
           <rect x="30" y="14" width="4" height="20" fill="currentColor" rx="1"/>
-          
-          <!-- Pegbox / Headstock -->
           <rect x="29" y="8" width="6" height="7" fill="currentColor" rx="1"/>
-          
-          <!-- Tuning Pegs (Biradas) -->
           <circle cx="26" cy="10" r="1.8" fill="currentColor"/>
           <line x1="26" y1="10" x2="29" y2="10" stroke="currentColor" stroke-width="1.8"/>
           <circle cx="38" cy="10" r="1.8" fill="currentColor"/>
@@ -95,8 +104,6 @@
           <line x1="25" y1="13" x2="29" y2="13" stroke="currentColor" stroke-width="1.8"/>
           <circle cx="39" cy="13" r="1.8" fill="currentColor"/>
           <line x1="35" y1="13" x2="39" y2="13" stroke="currentColor" stroke-width="1.8"/>
-          
-          <!-- 4 Drone Strings (Pa-Sa-Sa-Sa) -->
           <line x1="30.5" y1="14" x2="28" y2="46" stroke="#090a0f" stroke-width="0.8" opacity="0.8"/>
           <line x1="31.5" y1="14" x2="30.5" y2="46" stroke="#090a0f" stroke-width="0.8" opacity="0.8"/>
           <line x1="32.5" y1="14" x2="33.5" y2="46" stroke="#090a0f" stroke-width="0.8" opacity="0.8"/>
@@ -108,14 +115,14 @@
           Carnatic Pitch &amp; Raga Visualizer
           <span class="hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">Live DSP</span>
         </h1>
-        <p class="text-xs text-slate-400 hidden md:block">Real-time Gamaka Contour, Swarasthanam &amp; Microtonal Feedback</p>
+        <p class="text-xs text-slate-400 hidden md:block">Real-time Gamaka Contour, Swarasthanam &amp; Synchronized Recording</p>
       </div>
     </div>
 
-    <!-- Live Visitor Badge (Method 1) & Header Actions -->
-    <div class="flex items-center space-x-2 sm:space-x-3">
+    <!-- Live Visitor Badge & Header Actions -->
+    <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
       <!-- In-Page Live Visitor Counter Badge -->
-      <div id="visitorCounterBadge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 text-[11px] font-medium text-slate-300 shadow-sm backdrop-blur-sm">
+      <div id="visitorCounterBadge" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 text-[11px] font-medium text-slate-300 shadow-sm backdrop-blur-sm">
         <span class="relative flex h-2 w-2">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
@@ -125,29 +132,61 @@
       </div>
 
       <!-- Drone Toggle Button -->
-      <button id="tanpuraBtn" class="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700/80 text-slate-200 border border-slate-700 transition shadow-sm">
+      <button id="tanpuraBtn" class="flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700/80 text-slate-200 border border-slate-700 transition shadow-sm">
         <span id="tanpuraIcon" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
         <span id="tanpuraLabel">Tanpura: OFF</span>
       </button>
 
       <!-- Advanced Settings Button -->
-      <button id="openSettingsBtn" class="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition hover:border-slate-600">
+      <button id="openSettingsBtn" class="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition hover:border-slate-600" title="Advanced Settings">
         <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
         </svg>
-        <span class="hidden sm:inline">Advanced Settings</span>
+        <span class="hidden md:inline">Advanced Settings</span>
       </button>
 
-      <!-- Main Mic Toggle Button -->
-      <button id="micBtn" class="flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/25 transition active:scale-95">
-        <svg id="micIcon" class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clip-rule="evenodd"></path>
+      <!-- Start / Stop Recording Button -->
+      <button id="recordBtn" class="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/25 transition active:scale-95">
+        <span id="recordDot" class="w-2.5 h-2.5 rounded-full bg-slate-950"></span>
+        <span id="recordBtnText">Start Recording</span>
+        <span id="recordTimerBadge" class="hidden font-mono text-[11px] px-1.5 py-0.5 rounded bg-black/20">00:00</span>
+      </button>
+
+      <!-- Synchronized Playback Button (Audio + Waveform/Pitch Ribbon) -->
+      <button id="playbackBtn" disabled class="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed transition">
+        <svg id="playbackIcon" class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
         </svg>
-        <span id="micBtnText">Start Listening</span>
+        <span id="playbackBtnText">Playback</span>
       </button>
     </div>
   </header>
+
+  <!-- =========================================================================
+       RECORDED SESSION BAR (SHOWN ONCE A RECORDING EXISTS)
+       ========================================================================= -->
+  <div id="recordingSessionBar" class="hidden w-full bg-slate-900/95 border-b border-cyan-500/30 px-4 lg:px-8 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-1">
+        <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">
+          Recorded Take
+        </span>
+        <span id="recordingFileNameLabel" class="text-xs font-mono text-slate-300 truncate">carnatic_take.webm</span>
+        <span id="playbackTimeLabel" class="text-xs font-mono text-cyan-400 shrink-0">00:00 / 00:00</span>
+        <input type="range" id="playbackScrubber" min="0" max="100" step="0.1" value="0" class="flex-1 accent-cyan-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="saveFileAgainBtn" class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span>Save Audio File</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================================
        MAIN DASHBOARD
@@ -191,37 +230,74 @@
       </div>
     </section>
 
-    <!-- Raga Selector & Practice Engine Section -->
-    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <label for="ragaSelect" class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-            <span>Selected Raga Scale</span>
-            <span id="ragaTypeBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Sampurna Melakarta</span>
+    <!-- =========================================================================
+         RAGA SELECTION & PRACTICE ENGINE SECTION
+         ========================================================================= -->
+    <section id="ragaSelectionSection" class="bg-slate-900/95 border border-slate-700/90 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        
+        <!-- Prominent Raga Dropdown Menu -->
+        <div class="space-y-1.5 flex-1 min-w-[260px]">
+          <label for="ragaSelect" class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+            <span>Select Raga</span>
+            <span id="ragaTypeBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Melakarta (Sampurna)</span>
           </label>
-          <div class="flex items-center gap-3">
-            <select id="ragaSelect" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-sm sm:text-base font-semibold text-slate-100 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition cursor-pointer">
-              <!-- Rendered dynamically from RAGA definitions -->
-            </select>
-            <span id="ragaMelakartaNum" class="text-xs font-mono text-amber-400/90 hidden sm:inline-block">Mela 29</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative flex-1 min-w-[230px] max-w-md">
+              <select id="ragaSelect" aria-label="Select Carnatic Raga" class="w-full appearance-none bg-slate-950 border-2 border-amber-500/50 hover:border-amber-400 focus:border-amber-400 rounded-xl pl-4 pr-10 py-2.5 text-sm sm:text-base font-bold text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/30 transition cursor-pointer shadow-md">
+                <optgroup label="Melakarta Ragas">
+                  <option value="Hanumatodi">#08 - Hanumatodi (Todi)</option>
+                  <option value="Mayamalavagowla">#15 - Mayamalavagowla</option>
+                  <option value="Chakravakam">#16 - Chakravakam</option>
+                  <option value="Natabhairavi">#20 - Natabhairavi</option>
+                  <option value="Keeravani">#21 - Keeravani</option>
+                  <option value="Kharaharapriya">#22 - Kharaharapriya</option>
+                  <option value="Harikambhoji">#28 - Harikambhoji</option>
+                  <option value="Shankarabharanam" selected>#29 - Dheerasankarabharanam (Shankarabharanam)</option>
+                  <option value="Shubhapantuvarali">#45 - Shubhapantuvarali</option>
+                  <option value="Kamavardhini">#51 - Kamavardhini (Pantuvarali)</option>
+                  <option value="Gamanashrama">#53 - Gamanashrama</option>
+                  <option value="Shanmukhapriya">#56 - Shanmukhapriya</option>
+                  <option value="Simhendramadhyamam">#57 - Simhendramadhyamam</option>
+                  <option value="Dharmavati">#59 - Dharmavati</option>
+                  <option value="Vachaspati">#64 - Vachaspati</option>
+                  <option value="Kalyani">#65 - Mechakalyani (Kalyani)</option>
+                </optgroup>
+                <optgroup label="Janya Ragas">
+                  <option value="Mohanam">Mohanam (Janya 28/29)</option>
+                  <option value="SriRagam">Sri Ragam (Janya 22)</option>
+                  <option value="Anandabhairavi">Anandabhairavi (Janya 20)</option>
+                  <option value="Madhyamavati">Madhyamavati (Janya 22)</option>
+                  <option value="Arabhi">Arabhi (Janya 29)</option>
+                  <option value="Naatai">Naatai (Janya 36)</option>
+                </optgroup>
+              </select>
+              <!-- Custom Dropdown Chevron Icon -->
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-amber-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </div>
+            </div>
+            <span id="ragaMelakartaNum" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">Melakarta #29</span>
           </div>
         </div>
 
         <!-- Scale Display (Arohana / Avarohana textual notation) -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex-1 md:max-w-xl text-xs space-y-1 font-mono">
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 flex-1 lg:max-w-xl text-xs space-y-1.5 font-mono">
           <div class="flex items-center text-slate-300">
             <span class="text-amber-400 font-bold w-12 shrink-0">Aro:</span>
-            <span id="arohanaDisplay" class="text-slate-200 truncate">S R2 G3 M1 P D2 N3 Ṡ</span>
+            <span id="arohanaDisplay" class="text-slate-100">S R2 G3 M1 P D2 N3 Ṡ</span>
           </div>
           <div class="flex items-center text-slate-300">
             <span class="text-amber-400 font-bold w-12 shrink-0">Ava:</span>
-            <span id="avarohanaDisplay" class="text-slate-200 truncate">Ṡ N3 D2 P M1 G3 R2 S</span>
+            <span id="avarohanaDisplay" class="text-slate-100">Ṡ N3 D2 P M1 G3 R2 S</span>
           </div>
         </div>
       </div>
 
       <!-- Arohanam / Avarohanam Practice Scale Button (Veena Synth) -->
-      <div class="pt-2 border-t border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <button id="playScaleBtn" class="flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 shadow-md shadow-amber-500/20 active:scale-95 transition">
             <svg id="playScaleIcon" class="w-4 h-4 fill-current" viewBox="0 0 20 20">
@@ -240,7 +316,7 @@
           <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
           </svg>
-          <span>Microphone pauses automatically during scale playback to eliminate acoustic feedback.</span>
+          <span>Recording pauses automatically during Veena scale playback or take replay.</span>
         </div>
       </div>
     </section>
@@ -255,7 +331,7 @@
           <div id="liveCardGlow" class="absolute -right-8 -top-8 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none transition-all duration-300"></div>
 
           <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Note Detection</span>
+            <span id="liveWindowTitle" class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Note Detection</span>
             <span id="ragaStatusBadge" class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 transition-colors duration-150">Standby</span>
           </div>
 
@@ -265,7 +341,7 @@
               --
             </div>
             <div id="activeSwaraVariant" class="text-sm sm:text-base font-semibold text-slate-400/80 mt-1 min-h-[1.5rem] transition-colors duration-150">
-              Listening for vocal pitch...
+              Click Start Recording to begin...
             </div>
             <div id="westernNoteText" class="text-xs font-mono text-slate-400 mt-2">
               Pitch: <span class="text-slate-200 font-bold">-- Hz</span>
@@ -279,11 +355,8 @@
               <span id="centsDisplay" class="font-mono text-lg font-bold text-slate-400">0c</span>
             </div>
             <div class="relative w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
-              <!-- Center 0-cent reference mark -->
               <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-600 -translate-x-1/2 z-10"></div>
-              <!-- In-tune tolerance safe zone -->
               <div id="toleranceBand" class="absolute top-0 bottom-0 bg-emerald-500/15 border-x border-emerald-500/30 -translate-x-1/2 left-1/2" style="width: 38%;"></div>
-              <!-- Real-time Needle -->
               <div id="centsNeedle" class="absolute top-0 bottom-0 w-2.5 bg-amber-400 rounded-full -translate-x-1/2 shadow transition-all duration-75" style="left: 50%;"></div>
             </div>
             <div class="flex justify-between text-[10px] font-mono text-slate-500">
@@ -312,7 +385,7 @@
           <!-- Input Volume Level meter -->
           <div class="mt-4 pt-3 border-t border-slate-800/60 space-y-1">
             <div class="flex justify-between text-[10px] text-slate-400 font-mono">
-              <span>Mic Audio Energy</span>
+              <span>Audio Signal Energy</span>
               <span id="dbLevelText">-&#8734; dB</span>
             </div>
             <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
@@ -344,12 +417,12 @@
       <!-- CONTINUOUS GAMAKA CANVAS & SWARASTHANAM GRID -->
       <div class="lg:col-span-8 space-y-4">
         
-        <!-- Live Pitch Ribbon / Gamaka Canvas -->
+        <!-- Live Pitch Ribbon & Audio Waveform Canvas -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl relative overflow-hidden flex flex-col">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Continuous Pitch Ribbon</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">Gamaka Contour</span>
+              <span id="canvasModeTitle" class="text-xs font-bold uppercase tracking-wider text-slate-300">Continuous Pitch Ribbon &amp; Waveform</span>
+              <span id="canvasModeBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">Gamaka Contour</span>
             </div>
             <div class="text-[11px] font-mono text-slate-400 flex items-center gap-3">
               <span>FPS: <strong id="fpsMeterDisplay" class="text-amber-400">--</strong></span>
@@ -367,8 +440,8 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"></path>
                 </svg>
               </div>
-              <p class="text-sm font-semibold text-slate-200">Microphone Inactive</p>
-              <p class="text-xs text-slate-400 mt-0.5">Click "Start Listening" above to plot live gamaka curves</p>
+              <p class="text-sm font-semibold text-slate-200">Ready to Record &amp; Visualize</p>
+              <p class="text-xs text-slate-400 mt-0.5">Click "Start Recording" to capture audio &amp; plot live gamaka curves</p>
             </div>
           </div>
         </div>
@@ -389,6 +462,9 @@
       </div>
     </div>
   </main>
+
+  <!-- Hidden HTML5 Audio Element for Synchronized Playback -->
+  <audio id="recordedAudioPlayer" preload="auto" class="hidden"></audio>
 
   <!-- =========================================================================
        ADVANCED SETTINGS DRAWER / SLIDE-OVER MODAL
@@ -571,51 +647,12 @@
       { semitone: 11, code: "N3", full: "Kakali Nishadham", variants: ["N3: Kakali Nishadham"] }
     ];
 
-    // Raga Library with exact Arohanam and Avarohanam scale pathways
+    // Complete Raga Dictionary (Melakarta #08 through #65 + Janya Ragas)
     const RAGAS = {
-      "Mayamalavagowla": {
-        name: "Mayamalavagowla",
-        mela: "15",
-        type: "Melakarta (Sampurna)",
-        notes: [0, 1, 4, 5, 7, 8, 11],
-        arohana: [0, 1, 4, 5, 7, 8, 11, 12],
-        avarohana: [12, 11, 8, 7, 5, 4, 1, 0],
-        arohanaText: "S R1 G3 M1 P D1 N3 Ṡ",
-        avarohanaText: "Ṡ N3 D1 P M1 G3 R1 S"
-      },
-      "Shankarabharanam": {
-        name: "Shankarabharanam",
-        mela: "29",
-        type: "Melakarta (Sampurna)",
-        notes: [0, 2, 4, 5, 7, 9, 11],
-        arohana: [0, 2, 4, 5, 7, 9, 11, 12],
-        avarohana: [12, 11, 9, 7, 5, 4, 2, 0],
-        arohanaText: "S R2 G3 M1 P D2 N3 Ṡ",
-        avarohanaText: "Ṡ N3 D2 P M1 G3 R2 S"
-      },
-      "Kharaharapriya": {
-        name: "Kharaharapriya",
-        mela: "22",
-        type: "Melakarta (Sampurna)",
-        notes: [0, 2, 3, 5, 7, 9, 10],
-        arohana: [0, 2, 3, 5, 7, 9, 10, 12],
-        avarohana: [12, 10, 9, 7, 5, 3, 2, 0],
-        arohanaText: "S R2 G2 M1 P D2 N2 Ṡ",
-        avarohanaText: "Ṡ N2 D2 P M1 G2 R2 S"
-      },
-      "Kalyani": {
-        name: "Kalyani (Mechakalyani)",
-        mela: "65",
-        type: "Melakarta (Sampurna)",
-        notes: [0, 2, 4, 6, 7, 9, 11],
-        arohana: [0, 2, 4, 6, 7, 9, 11, 12],
-        avarohana: [12, 11, 9, 7, 6, 4, 2, 0],
-        arohanaText: "S R2 G3 M2 P D2 N3 Ṡ",
-        avarohanaText: "Ṡ N3 D2 P M2 G3 R2 S"
-      },
       "Hanumatodi": {
         name: "Hanumatodi (Todi)",
         mela: "08",
+        isMelakarta: true,
         type: "Melakarta (Sampurna)",
         notes: [0, 1, 3, 5, 7, 8, 10],
         arohana: [0, 1, 3, 5, 7, 8, 10, 12],
@@ -623,9 +660,175 @@
         arohanaText: "S R1 G2 M1 P D1 N2 Ṡ",
         avarohanaText: "Ṡ N2 D1 P M1 G2 R1 S"
       },
+      "Mayamalavagowla": {
+        name: "Mayamalavagowla",
+        mela: "15",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 1, 4, 5, 7, 8, 11],
+        arohana: [0, 1, 4, 5, 7, 8, 11, 12],
+        avarohana: [12, 11, 8, 7, 5, 4, 1, 0],
+        arohanaText: "S R1 G3 M1 P D1 N3 Ṡ",
+        avarohanaText: "Ṡ N3 D1 P M1 G3 R1 S"
+      },
+      "Chakravakam": {
+        name: "Chakravakam",
+        mela: "16",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 1, 4, 5, 7, 9, 10],
+        arohana: [0, 1, 4, 5, 7, 9, 10, 12],
+        avarohana: [12, 10, 9, 7, 5, 4, 1, 0],
+        arohanaText: "S R1 G3 M1 P D2 N2 Ṡ",
+        avarohanaText: "Ṡ N2 D2 P M1 G3 R1 S"
+      },
+      "Natabhairavi": {
+        name: "Natabhairavi",
+        mela: "20",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 2, 3, 5, 7, 8, 10],
+        arohana: [0, 2, 3, 5, 7, 8, 10, 12],
+        avarohana: [12, 10, 8, 7, 5, 3, 2, 0],
+        arohanaText: "S R2 G2 M1 P D1 N2 Ṡ",
+        avarohanaText: "Ṡ N2 D1 P M1 G2 R2 S"
+      },
+      "Keeravani": {
+        name: "Keeravani",
+        mela: "21",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 2, 3, 5, 7, 8, 11],
+        arohana: [0, 2, 3, 5, 7, 8, 11, 12],
+        avarohana: [12, 11, 8, 7, 5, 3, 2, 0],
+        arohanaText: "S R2 G2 M1 P D1 N3 Ṡ",
+        avarohanaText: "Ṡ N3 D1 P M1 G2 R2 S"
+      },
+      "Kharaharapriya": {
+        name: "Kharaharapriya",
+        mela: "22",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 2, 3, 5, 7, 9, 10],
+        arohana: [0, 2, 3, 5, 7, 9, 10, 12],
+        avarohana: [12, 10, 9, 7, 5, 3, 2, 0],
+        arohanaText: "S R2 G2 M1 P D2 N2 Ṡ",
+        avarohanaText: "Ṡ N2 D2 P M1 G2 R2 S"
+      },
+      "Harikambhoji": {
+        name: "Harikambhoji",
+        mela: "28",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 2, 4, 5, 7, 9, 10],
+        arohana: [0, 2, 4, 5, 7, 9, 10, 12],
+        avarohana: [12, 10, 9, 7, 5, 4, 2, 0],
+        arohanaText: "S R2 G3 M1 P D2 N2 Ṡ",
+        avarohanaText: "Ṡ N2 D2 P M1 G3 R2 S"
+      },
+      "Shankarabharanam": {
+        name: "Dheerasankarabharanam (Shankarabharanam)",
+        mela: "29",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 2, 4, 5, 7, 9, 11],
+        arohana: [0, 2, 4, 5, 7, 9, 11, 12],
+        avarohana: [12, 11, 9, 7, 5, 4, 2, 0],
+        arohanaText: "S R2 G3 M1 P D2 N3 Ṡ",
+        avarohanaText: "Ṡ N3 D2 P M1 G3 R2 S"
+      },
+      "Shubhapantuvarali": {
+        name: "Shubhapantuvarali",
+        mela: "45",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 1, 3, 6, 7, 8, 11],
+        arohana: [0, 1, 3, 6, 7, 8, 11, 12],
+        avarohana: [12, 11, 8, 7, 6, 3, 1, 0],
+        arohanaText: "S R1 G2 M2 P D1 N3 Ṡ",
+        avarohanaText: "Ṡ N3 D1 P M2 G2 R1 S"
+      },
+      "Kamavardhini": {
+        name: "Kamavardhini (Pantuvarali)",
+        mela: "51",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 1, 4, 6, 7, 8, 11],
+        arohana: [0, 1, 4, 6, 7, 8, 11, 12],
+        avarohana: [12, 11, 8, 7, 6, 4, 1, 0],
+        arohanaText: "S R1 G3 M2 P D1 N3 Ṡ",
+        avarohanaText: "Ṡ N3 D1 P M2 G3 R1 S"
+      },
+      "Gamanashrama": {
+        name: "Gamanashrama",
+        mela: "53",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 1, 4, 6, 7, 9, 11],
+        arohana: [0, 1, 4, 6, 7, 9, 11, 12],
+        avarohana: [12, 11, 9, 7, 6, 4, 1, 0],
+        arohanaText: "S R1 G3 M2 P D2 N3 Ṡ",
+        avarohanaText: "Ṡ N3 D2 P M2 G3 R1 S"
+      },
+      "Shanmukhapriya": {
+        name: "Shanmukhapriya",
+        mela: "56",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 2, 3, 6, 7, 8, 10],
+        arohana: [0, 2, 3, 6, 7, 8, 10, 12],
+        avarohana: [12, 10, 8, 7, 6, 3, 2, 0],
+        arohanaText: "S R2 G2 M2 P D1 N2 Ṡ",
+        avarohanaText: "Ṡ N2 D1 P M2 G2 R2 S"
+      },
+      "Simhendramadhyamam": {
+        name: "Simhendramadhyamam",
+        mela: "57",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 2, 3, 6, 7, 8, 11],
+        arohana: [0, 2, 3, 6, 7, 8, 11, 12],
+        avarohana: [12, 11, 8, 7, 6, 3, 2, 0],
+        arohanaText: "S R2 G2 M2 P D1 N3 Ṡ",
+        avarohanaText: "Ṡ N3 D1 P M2 G2 R2 S"
+      },
+      "Dharmavati": {
+        name: "Dharmavati",
+        mela: "59",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 2, 3, 6, 7, 9, 11],
+        arohana: [0, 2, 3, 6, 7, 9, 11, 12],
+        avarohana: [12, 11, 9, 7, 6, 3, 2, 0],
+        arohanaText: "S R2 G2 M2 P D2 N3 Ṡ",
+        avarohanaText: "Ṡ N3 D2 P M2 G2 R2 S"
+      },
+      "Vachaspati": {
+        name: "Vachaspati",
+        mela: "64",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 2, 4, 6, 7, 9, 10],
+        arohana: [0, 2, 4, 6, 7, 9, 10, 12],
+        avarohana: [12, 10, 9, 7, 6, 4, 2, 0],
+        arohanaText: "S R2 G3 M2 P D2 N2 Ṡ",
+        avarohanaText: "Ṡ N2 D2 P M2 G3 R2 S"
+      },
+      "Kalyani": {
+        name: "Mechakalyani (Kalyani)",
+        mela: "65",
+        isMelakarta: true,
+        type: "Melakarta (Sampurna)",
+        notes: [0, 2, 4, 6, 7, 9, 11],
+        arohana: [0, 2, 4, 6, 7, 9, 11, 12],
+        avarohana: [12, 11, 9, 7, 6, 4, 2, 0],
+        arohanaText: "S R2 G3 M2 P D2 N3 Ṡ",
+        avarohanaText: "Ṡ N3 D2 P M2 G3 R2 S"
+      },
       "Mohanam": {
         name: "Mohanam",
         mela: "Janya (28/29)",
+        isMelakarta: false,
         type: "Audava - Audava",
         notes: [0, 2, 4, 7, 9],
         arohana: [0, 2, 4, 7, 9, 12],
@@ -636,6 +839,7 @@
       "SriRagam": {
         name: "Sri Ragam",
         mela: "Janya (22)",
+        isMelakarta: false,
         type: "Audava - Vakra Sampurna",
         notes: [0, 2, 3, 5, 7, 9, 10],
         arohana: [0, 2, 5, 7, 10, 12],
@@ -646,6 +850,7 @@
       "Anandabhairavi": {
         name: "Anandabhairavi",
         mela: "Janya (20)",
+        isMelakarta: false,
         type: "Vakra Janya",
         notes: [0, 2, 3, 5, 7, 9, 10],
         arohana: [0, 3, 2, 3, 5, 7, 9, 7, 12],
@@ -656,6 +861,7 @@
       "Madhyamavati": {
         name: "Madhyamavati",
         mela: "Janya (22)",
+        isMelakarta: false,
         type: "Audava - Audava",
         notes: [0, 2, 5, 7, 10],
         arohana: [0, 2, 5, 7, 10, 12],
@@ -666,6 +872,7 @@
       "Arabhi": {
         name: "Arabhi",
         mela: "Janya (29)",
+        isMelakarta: false,
         type: "Audava - Sampurna",
         notes: [0, 2, 4, 5, 7, 9, 11],
         arohana: [0, 2, 5, 7, 9, 12],
@@ -676,8 +883,9 @@
       "Naatai": {
         name: "Naatai",
         mela: "Janya (36)",
+        isMelakarta: false,
         type: "Audava - Shadava (Vakra)",
-        notes: [0, 3, 4, 5, 7, 11], // R3/G2, G3, M1, P, N3
+        notes: [0, 3, 4, 5, 7, 11],
         arohana: [0, 3, 4, 5, 7, 11, 12],
         avarohana: [12, 11, 7, 5, 3, 0],
         arohanaText: "S R3 G3 M1 P N3 Ṡ",
@@ -689,16 +897,17 @@
        2. APPLICATION STATE
        ========================================================================= */
     const state = {
-      isListening: false,
+      isRecording: false,
+      isPlayingBack: false,
       isDroneOn: false,
       droneVolume: 0.60,
       
       baseA4: 440,
-      currentKattai: KATTE_LIST.find(k => k.default) || KATTE_LIST[8], // G# (5.5)
+      currentKattai: KATTE_LIST.find(k => k.default) || KATTE_LIST[8],
       tonicFreq: 207.65,
       currentRagaKey: "Shankarabharanam",
       
-      // 30ms Transition Debounce / Hysteresis State for Live Note Window
+      // 30ms Transition Debounce / Hysteresis State
       transition: {
         pendingKey: null,
         pendingData: null,
@@ -707,16 +916,30 @@
         delayMs: 30
       },
 
+      // Recording & Time-Indexed Waveform/Pitch Session State
+      recording: {
+        startTimeMs: 0,
+        timerInterval: null,
+        mediaRecorder: null,
+        audioChunks: [],
+        audioBlob: null,
+        audioUrl: null,
+        fileName: "carnatic_take.webm",
+        mimeType: "audio/webm",
+        durationSec: 0,
+        timeline: []
+      },
+
       // Arohana & Avarohana Practice Playback State
       playback: {
         isPlaying: false,
-        wasListeningBefore: false,
+        wasRecordingBefore: false,
         timerId: null,
         currentIndex: 0,
         sequence: []
       },
       
-      // Configuration & DSP (Controlled via Advanced Settings Drawer)
+      // Configuration & DSP
       config: {
         targetFps: 60,
         fftSize: 2048,
@@ -736,6 +959,7 @@
       },
 
       pitchHistory: [],
+      liveWaveformSnapshot: new Float32Array(128),
       lastFrameTime: performance.now(),
       realFps: 0
     };
@@ -743,8 +967,22 @@
     /* =========================================================================
        3. DOM ELEMENTS
        ========================================================================= */
-    const micBtn = document.getElementById('micBtn');
-    const micBtnText = document.getElementById('micBtnText');
+    const recordBtn = document.getElementById('recordBtn');
+    const recordDot = document.getElementById('recordDot');
+    const recordBtnText = document.getElementById('recordBtnText');
+    const recordTimerBadge = document.getElementById('recordTimerBadge');
+
+    const playbackBtn = document.getElementById('playbackBtn');
+    const playbackIcon = document.getElementById('playbackIcon');
+    const playbackBtnText = document.getElementById('playbackBtnText');
+
+    const recordingSessionBar = document.getElementById('recordingSessionBar');
+    const recordingFileNameLabel = document.getElementById('recordingFileNameLabel');
+    const playbackTimeLabel = document.getElementById('playbackTimeLabel');
+    const playbackScrubber = document.getElementById('playbackScrubber');
+    const saveFileAgainBtn = document.getElementById('saveFileAgainBtn');
+    const recordedAudioPlayer = document.getElementById('recordedAudioPlayer');
+
     const tanpuraBtn = document.getElementById('tanpuraBtn');
     const tanpuraLabel = document.getElementById('tanpuraLabel');
     const tanpuraIcon = document.getElementById('tanpuraIcon');
@@ -766,6 +1004,7 @@
     const scaleProgressWrapper = document.getElementById('scaleProgressWrapper');
     const scaleProgressText = document.getElementById('scaleProgressText');
 
+    const liveWindowTitle = document.getElementById('liveWindowTitle');
     const liveNoteCard = document.getElementById('liveNoteCard');
     const liveCardGlow = document.getElementById('liveCardGlow');
     const activeSwaraText = document.getElementById('activeSwaraText');
@@ -781,6 +1020,8 @@
     const volumeLevelBar = document.getElementById('volumeLevelBar');
     const dbLevelText = document.getElementById('dbLevelText');
 
+    const canvasModeTitle = document.getElementById('canvasModeTitle');
+    const canvasModeBadge = document.getElementById('canvasModeBadge');
     const pitchCanvas = document.getElementById('pitchCanvas');
     const canvasOverlayPrompt = document.getElementById('canvasOverlayPrompt');
     const fpsMeterDisplay = document.getElementById('fpsMeterDisplay');
@@ -825,7 +1066,6 @@
     let analyserNode = null;
     let audioBuffer = null;
 
-    // Tanpura Drone Nodes
     let droneGainNode = null;
     let droneOscillators = [];
 
@@ -843,12 +1083,17 @@
       const c4 = state.baseA4 * Math.pow(2, -9 / 12);
       const semitonesFromC = state.currentKattai.offsetSemitones;
       let freq = c4 * Math.pow(2, semitonesFromC / 12);
-      
       while (freq > 260) freq /= 2;
       while (freq < 130) freq *= 2;
-
       state.tonicFreq = freq;
       activeShrutiDetail.textContent = `${state.currentKattai.name} (${state.currentKattai.katte} Kattai - ${state.tonicFreq.toFixed(2)} Hz)`;
+    }
+
+    function formatTimeMMSS(seconds) {
+      if (!isFinite(seconds) || seconds < 0) seconds = 0;
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
     /* =========================================================================
@@ -924,11 +1169,12 @@
 
     function startScalePractice() {
       ensureAudioContext();
+      if (state.isPlayingBack) stopTakePlayback();
       const raga = RAGAS[state.currentRagaKey] || RAGAS["Shankarabharanam"];
 
-      state.playback.wasListeningBefore = state.isListening;
-      if (state.isListening) {
-        stopMicTracking();
+      state.playback.wasRecordingBefore = state.isRecording;
+      if (state.isRecording) {
+        stopRecordingSession(false);
       }
 
       state.playback.isPlaying = true;
@@ -961,10 +1207,6 @@
       document.querySelectorAll('.swara-slot-box').forEach(el => {
         el.classList.remove('swara-active-glow', 'border-amber-400', 'bg-amber-500/20');
       });
-
-      if (state.playback.wasListeningBefore) {
-        startMicTracking();
-      }
     }
 
     function playNextScaleStep() {
@@ -1020,7 +1262,6 @@
         osc.type = p.type;
         osc.frequency.setValueAtTime(p.freq, audioContext.currentTime);
         g.gain.setValueAtTime(p.gain, audioContext.currentTime);
-        
         osc.connect(g);
         g.connect(droneGainNode);
         osc.start();
@@ -1051,9 +1292,26 @@
     }
 
     /* =========================================================================
-       7. MICROPHONE PITCH TRACKING & DSP (YIN / AUTOCORRELATION)
+       7. RECORDING ENGINE (MEDIARECORDER + TIME-INDEXED PITCH/WAVEFORM LOGGING)
        ========================================================================= */
-    async function startMicTracking() {
+    function getSupportedAudioMimeType() {
+      const candidates = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/ogg;codecs=opus',
+        'audio/mp4'
+      ];
+      if (typeof MediaRecorder === 'undefined') return '';
+      for (const type of candidates) {
+        if (MediaRecorder.isTypeSupported(type)) return type;
+      }
+      return '';
+    }
+
+    async function startRecordingSession() {
+      if (state.isPlayingBack) stopTakePlayback();
+      if (state.playback.isPlaying) stopScalePractice();
+
       ensureAudioContext();
       try {
         micMediaStream = await navigator.mediaDevices.getUserMedia({
@@ -1086,20 +1344,96 @@
         bandpassHighpassNode.connect(bandpassLowpassNode);
         bandpassLowpassNode.connect(analyserNode);
 
-        state.isListening = true;
-        micBtnText.textContent = "Stop Listening";
-        micBtn.className = "flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-slate-100 shadow-lg shadow-rose-600/30 transition active:scale-95";
+        const mimeType = getSupportedAudioMimeType();
+        state.recording.mimeType = mimeType || 'audio/webm';
+        state.recording.audioChunks = [];
+        state.recording.timeline = [];
+        state.pitchHistory = [];
+
+        const recorderOptions = mimeType ? { mimeType } : undefined;
+        const mediaRecorder = new MediaRecorder(micMediaStream, recorderOptions);
+        state.recording.mediaRecorder = mediaRecorder;
+
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) {
+            state.recording.audioChunks.push(event.data);
+          }
+        };
+
+        mediaRecorder.onstop = async () => {
+          const blob = new Blob(state.recording.audioChunks, { type: state.recording.mimeType });
+          state.recording.audioBlob = blob;
+
+          if (state.recording.audioUrl) {
+            URL.revokeObjectURL(state.recording.audioUrl);
+          }
+          state.recording.audioUrl = URL.createObjectURL(blob);
+          recordedAudioPlayer.src = state.recording.audioUrl;
+
+          const ext = state.recording.mimeType.includes('mp4') ? 'm4a' : state.recording.mimeType.includes('ogg') ? 'ogg' : 'webm';
+          const safeRaga = state.currentRagaKey.toLowerCase();
+          const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+          state.recording.fileName = `carnatic_${safeRaga}_${stamp}.${ext}`;
+          recordingFileNameLabel.textContent = state.recording.fileName;
+
+          enablePlaybackControls();
+
+          if (state.recording.shouldAutoSave) {
+            await saveRecordedAudioFile(blob, state.recording.fileName);
+          }
+        };
+
+        mediaRecorder.start(100);
+        state.recording.startTimeMs = performance.now();
+        state.isRecording = true;
+
+        recordBtn.className = "flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-slate-100 shadow-lg shadow-rose-600/30 transition active:scale-95";
+        recordDot.className = "w-2.5 h-2.5 rounded-full bg-white animate-ping";
+        recordBtnText.textContent = "Stop Recording";
+        recordTimerBadge.classList.remove('hidden');
+        recordTimerBadge.textContent = "00:00";
+
+        liveWindowTitle.textContent = "Live Note Detection (Recording)";
+        canvasModeTitle.textContent = "Live Pitch Ribbon & Audio Waveform";
+        canvasModeBadge.textContent = "Recording";
+        canvasModeBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30";
+
         canvasOverlayPrompt.style.opacity = '0';
         canvasOverlayPrompt.style.pointerEvents = 'none';
 
-        showToast("Microphone pitch tracking active (Glitch Filter ON)");
+        disablePlaybackButton();
+
+        state.recording.timerInterval = setInterval(() => {
+          const elapsedSec = (performance.now() - state.recording.startTimeMs) / 1000;
+          recordTimerBadge.textContent = formatTimeMMSS(elapsedSec);
+        }, 250);
+
+        showToast("Recording voice & pitch waveform...");
       } catch (err) {
-        console.error("Microphone access error:", err);
-        showToast("Could not access microphone");
+        console.error("Recording initialization error:", err);
+        showToast("Could not access microphone for recording");
       }
     }
 
-    function stopMicTracking() {
+    function stopRecordingSession(autoSaveFile = true) {
+      if (!state.isRecording) return;
+
+      state.recording.shouldAutoSave = autoSaveFile;
+      state.recording.durationSec = Math.max(0.1, (performance.now() - state.recording.startTimeMs) / 1000);
+
+      if (state.recording.timerInterval) {
+        clearInterval(state.recording.timerInterval);
+        state.recording.timerInterval = null;
+      }
+
+      if (state.recording.mediaRecorder && state.recording.mediaRecorder.state !== 'inactive') {
+        try {
+          state.recording.mediaRecorder.stop();
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
       if (micMediaStream) {
         micMediaStream.getTracks().forEach(t => t.stop());
         micMediaStream = null;
@@ -1117,19 +1451,221 @@
         bandpassLowpassNode = null;
       }
 
-      state.isListening = false;
+      state.isRecording = false;
       state.stability.medianWindow = [];
       state.stability.lastValidFreq = null;
       state.stability.unvoicedHangoverFrames = 0;
 
-      micBtnText.textContent = "Start Listening";
-      micBtn.className = "flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/25 transition active:scale-95";
-      canvasOverlayPrompt.style.opacity = '1';
-      canvasOverlayPrompt.style.pointerEvents = 'auto';
+      recordBtn.className = "flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/25 transition active:scale-95";
+      recordDot.className = "w-2.5 h-2.5 rounded-full bg-slate-950";
+      recordBtnText.textContent = "Start Recording";
+      recordTimerBadge.classList.add('hidden');
+
+      liveWindowTitle.textContent = "Live Note Detection";
+      canvasModeTitle.textContent = "Continuous Pitch Ribbon & Waveform";
+      canvasModeBadge.textContent = "Gamaka Contour";
+      canvasModeBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400";
 
       resetPitchDisplays();
     }
 
+    async function saveRecordedAudioFile(blob, suggestedName) {
+      if (!blob) return;
+
+      if (typeof window.showSaveFilePicker === 'function') {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: suggestedName,
+            types: [{
+              description: 'Audio Recording',
+              accept: {
+                'audio/webm': ['.webm'],
+                'audio/ogg': ['.ogg'],
+                'audio/mp4': ['.m4a']
+              }
+            }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(blob);
+          await writable.close();
+          showToast(`Saved ${handle.name || suggestedName} to folder`);
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            showToast("File save dialog closed — click 'Save Audio File' anytime");
+            return;
+          }
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.style.display = 'none';
+      a.href = url;
+      a.download = suggestedName;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 200);
+      showToast(`Downloaded ${suggestedName}`);
+    }
+
+    /* =========================================================================
+       8. SYNCHRONIZED PLAYBACK ENGINE (VOICE AUDIO + PITCH RIBBON & WAVEFORM)
+       ========================================================================= */
+    function disablePlaybackButton() {
+      playbackBtn.disabled = true;
+      playbackBtn.className = "flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed transition";
+    }
+
+    function enablePlaybackControls() {
+      playbackBtn.disabled = false;
+      playbackBtn.className = "flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/25 transition active:scale-95 cursor-pointer";
+      playbackBtnText.textContent = "Playback";
+      playbackIcon.innerHTML = `<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>`;
+
+      recordingSessionBar.classList.remove('hidden');
+      playbackScrubber.value = 0;
+      const totalDur = state.recording.durationSec;
+      playbackTimeLabel.textContent = `00:00 / ${formatTimeMMSS(totalDur)}`;
+
+      renderPlaybackFrameAtTime(0, true);
+      canvasOverlayPrompt.style.opacity = '0';
+      canvasOverlayPrompt.style.pointerEvents = 'none';
+    }
+
+    function startTakePlayback() {
+      if (!state.recording.audioUrl || state.recording.timeline.length === 0) {
+        showToast("Record a session first to play back");
+        return;
+      }
+
+      if (state.isRecording) stopRecordingSession(false);
+      if (state.playback.isPlaying) stopScalePractice();
+
+      ensureAudioContext();
+      state.isPlayingBack = true;
+
+      playbackBtn.className = "flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-slate-100 shadow-lg shadow-rose-600/30 transition active:scale-95 cursor-pointer";
+      playbackBtnText.textContent = "Stop Playback";
+      playbackIcon.innerHTML = `<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd" />`;
+
+      liveWindowTitle.textContent = "Playback Note Analysis";
+      canvasModeTitle.textContent = "Synchronized Pitch Ribbon & Waveform Replay";
+      canvasModeBadge.textContent = "Playing Take";
+      canvasModeBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30";
+
+      canvasOverlayPrompt.style.opacity = '0';
+      canvasOverlayPrompt.style.pointerEvents = 'none';
+
+      if (recordedAudioPlayer.currentTime >= (recordedAudioPlayer.duration || state.recording.durationSec) - 0.05) {
+        recordedAudioPlayer.currentTime = 0;
+      }
+
+      recordedAudioPlayer.play().catch(err => {
+        console.error("Audio playback error:", err);
+        showToast("Unable to play audio recording");
+        stopTakePlayback();
+      });
+    }
+
+    function stopTakePlayback() {
+      state.isPlayingBack = false;
+      try {
+        recordedAudioPlayer.pause();
+      } catch (e) {}
+
+      if (state.recording.audioUrl) {
+        playbackBtn.className = "flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/25 transition active:scale-95 cursor-pointer";
+        playbackBtnText.textContent = "Playback";
+        playbackIcon.innerHTML = `<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>`;
+      }
+
+      liveWindowTitle.textContent = "Live Note Detection";
+      canvasModeTitle.textContent = "Continuous Pitch Ribbon & Waveform";
+      canvasModeBadge.textContent = "Gamaka Contour";
+      canvasModeBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400";
+    }
+
+    recordedAudioPlayer.addEventListener('ended', () => {
+      stopTakePlayback();
+      playbackScrubber.value = 100;
+      const totalDur = isFinite(recordedAudioPlayer.duration) ? recordedAudioPlayer.duration : state.recording.durationSec;
+      playbackTimeLabel.textContent = `${formatTimeMMSS(totalDur)} / ${formatTimeMMSS(totalDur)}`;
+      showToast("Playback finished");
+    });
+
+    playbackScrubber.addEventListener('input', (e) => {
+      const pct = parseFloat(e.target.value) / 100;
+      const totalDur = isFinite(recordedAudioPlayer.duration) && recordedAudioPlayer.duration > 0
+        ? recordedAudioPlayer.duration
+        : state.recording.durationSec;
+      const targetTime = pct * totalDur;
+      if (isFinite(recordedAudioPlayer.duration)) {
+        recordedAudioPlayer.currentTime = targetTime;
+      }
+      playbackTimeLabel.textContent = `${formatTimeMMSS(targetTime)} / ${formatTimeMMSS(totalDur)}`;
+      renderPlaybackFrameAtTime(targetTime, false);
+    });
+
+    function renderPlaybackFrameAtTime(currentTimeSec, showFullPreview = false) {
+      const timeline = state.recording.timeline;
+      if (!timeline || timeline.length === 0) return;
+
+      const totalDur = isFinite(recordedAudioPlayer.duration) && recordedAudioPlayer.duration > 0
+        ? recordedAudioPlayer.duration
+        : state.recording.durationSec;
+
+      if (!showFullPreview) {
+        const pct = totalDur > 0 ? Math.min(100, Math.max(0, (currentTimeSec / totalDur) * 100)) : 0;
+        playbackScrubber.value = pct;
+        playbackTimeLabel.textContent = `${formatTimeMMSS(currentTimeSec)} / ${formatTimeMMSS(totalDur)}`;
+      }
+
+      let activeIndex = 0;
+      if (showFullPreview) {
+        activeIndex = timeline.length - 1;
+      } else {
+        for (let i = 0; i < timeline.length; i++) {
+          if (timeline[i].timeSec <= currentTimeSec) {
+            activeIndex = i;
+          } else {
+            break;
+          }
+        }
+      }
+
+      const startIdx = Math.max(0, activeIndex - state.config.historyLength + 1);
+      const slice = timeline.slice(startIdx, activeIndex + 1);
+
+      state.pitchHistory = slice.map(item => ({
+        val: item.exactSemitones,
+        rms: item.rms
+      }));
+
+      const currentFrame = timeline[activeIndex];
+      if (currentFrame) {
+        const db = currentFrame.rms > 0.0001 ? 20 * Math.log10(currentFrame.rms) : -90;
+        const volPercent = currentFrame.rms > 0.0001 ? Math.max(0, Math.min(100, (db + 50) * 2)) : 0;
+        volumeLevelBar.style.width = `${volPercent}%`;
+        dbLevelText.textContent = currentFrame.rms > 0.0001 ? `${Math.round(db)} dB` : `-90 dB`;
+
+        if (currentFrame.freq > 0 && currentFrame.swaraInfo) {
+          updateLiveNoteWindowUI(currentFrame.swaraInfo, currentFrame.freq, currentFrame.clarity);
+        } else {
+          resetPitchDisplays();
+          if (state.isPlayingBack) {
+            activeSwaraVariant.textContent = "Playing back recorded take...";
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+       9. MICROPHONE PITCH TRACKING & DSP (AUTOCORRELATION)
+       ========================================================================= */
     function detectPitch(buffer, sampleRate) {
       const bufferSize = buffer.length;
       let rms = 0;
@@ -1137,6 +1673,11 @@
         rms += buffer[i] * buffer[i];
       }
       rms = Math.sqrt(rms / bufferSize);
+
+      const step = Math.max(1, Math.floor(bufferSize / state.liveWaveformSnapshot.length));
+      for (let j = 0; j < state.liveWaveformSnapshot.length; j++) {
+        state.liveWaveformSnapshot[j] = buffer[j * step] || 0;
+      }
 
       if (rms < 0.012) {
         return { freq: -1, clarity: 0, rms };
@@ -1263,7 +1804,7 @@
 
       activeSwaraText.textContent = "--";
       activeSwaraText.className = "text-6xl sm:text-7xl font-black text-slate-400 tracking-tight transition-colors duration-150";
-      activeSwaraVariant.textContent = "Listening for vocal pitch...";
+      activeSwaraVariant.textContent = state.isRecording ? "Listening & recording voice..." : "Click Start Recording to begin...";
       activeSwaraVariant.className = "text-sm sm:text-base font-semibold text-slate-400/80 mt-1 min-h-[1.5rem] transition-colors duration-150";
       westernNoteText.innerHTML = `Pitch: <span class="font-mono text-slate-200">-- Hz</span>`;
       centsDisplay.textContent = "0c";
@@ -1273,9 +1814,9 @@
       dbLevelText.textContent = "-\u221E dB";
       confidenceLabel.textContent = "0%";
       sthayiBadge.textContent = "Madhya";
-      stabilityText.textContent = "Standby";
+      stabilityText.textContent = state.isRecording ? "Recording" : "Standby";
 
-      ragaStatusBadge.textContent = "Standby";
+      ragaStatusBadge.textContent = state.isRecording ? "Recording" : "Standby";
       ragaStatusBadge.className = "text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 transition-colors duration-150";
       liveNoteCard.className = "bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden transition-all duration-200";
       liveCardGlow.className = "absolute -right-8 -top-8 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none transition-all duration-300";
@@ -1300,7 +1841,6 @@
       westernNoteText.innerHTML = `Pitch: <span class="font-mono text-slate-200 font-bold">${freq.toFixed(1)} Hz</span> <span class="text-xs text-slate-400">(${swaraInfo.western})</span>`;
 
       if (isInRaga) {
-        // GREEN FOR IN-RAGA NOTE
         activeSwaraText.className = "text-6xl sm:text-7xl font-black text-emerald-400 tracking-tight transition-colors duration-150 drop-shadow-[0_0_14px_rgba(52,211,153,0.35)]";
         activeSwaraVariant.className = "text-sm sm:text-base font-semibold text-emerald-300/80 mt-1 min-h-[1.5rem] transition-colors duration-150";
         ragaStatusBadge.textContent = "In Raga";
@@ -1308,7 +1848,6 @@
         liveNoteCard.className = "bg-slate-900 border border-emerald-500/40 rounded-2xl p-5 shadow-xl relative overflow-hidden transition-all duration-200 glow-green";
         liveCardGlow.className = "absolute -right-8 -top-8 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none transition-all duration-300";
       } else if (isNeighborOfRaga) {
-        // PINK / FUCHSIA FOR ADJACENT / NEIGHBOR NOTE (±1 SWARA MARGIN)
         activeSwaraText.className = "text-6xl sm:text-7xl font-black text-pink-400 tracking-tight transition-colors duration-150 drop-shadow-[0_0_14px_rgba(244,114,182,0.4)]";
         activeSwaraVariant.className = "text-sm sm:text-base font-semibold text-pink-300/80 mt-1 min-h-[1.5rem] transition-colors duration-150";
         ragaStatusBadge.textContent = "Near Raga (\u00B11 Swara)";
@@ -1316,7 +1855,6 @@
         liveNoteCard.className = "bg-slate-900 border border-pink-500/40 rounded-2xl p-5 shadow-xl relative overflow-hidden transition-all duration-200 glow-pink";
         liveCardGlow.className = "absolute -right-8 -top-8 w-32 h-32 bg-pink-500/25 rounded-full blur-2xl pointer-events-none transition-all duration-300";
       } else {
-        // BOLD RED STRICTLY FOR DISTANT ANYA SWARAS
         activeSwaraText.className = "text-6xl sm:text-7xl font-black text-rose-500 tracking-tight transition-colors duration-150 drop-shadow-[0_0_14px_rgba(244,63,94,0.35)]";
         activeSwaraVariant.className = "text-sm sm:text-base font-semibold text-rose-300/80 mt-1 min-h-[1.5rem] transition-colors duration-150";
         ragaStatusBadge.textContent = "Anya Swara (Wrong)";
@@ -1343,7 +1881,7 @@
 
       confidenceLabel.textContent = `${Math.round(confidence * 100)}%`;
       sthayiBadge.textContent = `${swaraInfo.sthayi}`;
-      stabilityText.textContent = confidence > 0.92 ? "Locked" : "Transition";
+      stabilityText.textContent = state.isPlayingBack ? "Replay" : (confidence > 0.92 ? "Locked" : "Transition");
 
       document.querySelectorAll('.swara-slot-box').forEach(el => {
         el.classList.remove('swara-active-glow', 'border-amber-400', 'bg-amber-500/20');
@@ -1355,7 +1893,7 @@
     }
 
     /* =========================================================================
-       8. UI SETUP & RAGA BINDINGS
+       10. UI SETUP & RAGA BINDINGS
        ========================================================================= */
     function buildShrutiButtons() {
       katteButtonGroup.innerHTML = "";
@@ -1384,21 +1922,38 @@
 
     function populateRagaSelect() {
       ragaSelect.innerHTML = "";
+
+      const melaGroup = document.createElement('optgroup');
+      melaGroup.label = "Melakarta Ragas";
+
+      const janyaGroup = document.createElement('optgroup');
+      janyaGroup.label = "Janya Ragas";
+
       Object.keys(RAGAS).forEach(key => {
         const r = RAGAS[key];
         const opt = document.createElement('option');
         opt.value = key;
-        opt.textContent = `${r.name} (${r.mela})`;
+        opt.textContent = r.isMelakarta
+          ? `#${r.mela} - ${r.name}`
+          : `${r.name} (${r.mela})`;
         if (key === state.currentRagaKey) opt.selected = true;
-        ragaSelect.appendChild(opt);
+
+        if (r.isMelakarta) {
+          melaGroup.appendChild(opt);
+        } else {
+          janyaGroup.appendChild(opt);
+        }
       });
+
+      ragaSelect.appendChild(melaGroup);
+      ragaSelect.appendChild(janyaGroup);
       updateRagaDetails();
     }
 
     function updateRagaDetails() {
       const r = RAGAS[state.currentRagaKey] || RAGAS["Shankarabharanam"];
       ragaTypeBadge.textContent = r.type;
-      ragaMelakartaNum.textContent = r.mela.startsWith('Mela') ? r.mela : `Mela: ${r.mela}`;
+      ragaMelakartaNum.textContent = r.isMelakarta ? `Melakarta #${r.mela}` : r.mela;
       arohanaDisplay.textContent = r.arohanaText;
       avarohanaDisplay.textContent = r.avarohanaText;
       renderSwarasthanamGrid();
@@ -1432,7 +1987,7 @@
     }
 
     /* =========================================================================
-       9. LIVE PITCH RIBBON / GAMAKA CANVAS RENDERING (GLITCH-FREE SEGMENTS)
+       11. LIVE PITCH RIBBON & WAVEFORM CANVAS RENDERING
        ========================================================================= */
     const ctx = pitchCanvas.getContext('2d');
 
@@ -1461,6 +2016,7 @@
 
       const activeRaga = RAGAS[state.currentRagaKey] || RAGAS["Shankarabharanam"];
 
+      // 1. Swarasthanam Horizontal Guidelines
       for (let st = minSemitone; st <= maxSemitone; st++) {
         const y = semitoneToY(st);
         const normSemitone = ((st % 12) + 12) % 12;
@@ -1504,6 +2060,33 @@
         }
       }
 
+      // 2. Audio Amplitude Waveform Envelope Strip along the bottom of canvas
+      if (state.pitchHistory.length > 1) {
+        ctx.save();
+        const waveBaseY = h - 18;
+        const waveMaxAmp = 16;
+        ctx.strokeStyle = state.isPlayingBack ? 'rgba(34, 211, 238, 0.35)' : 'rgba(245, 158, 11, 0.25)';
+        ctx.lineWidth = 1.5;
+
+        for (let i = 0; i < state.pitchHistory.length; i += 2) {
+          const pt = state.pitchHistory[i];
+          const rms = pt.rms || 0;
+          if (rms > 0.002) {
+            const x = 40 + (i / state.config.historyLength) * (w - 45);
+            const barH = Math.min(waveMaxAmp, rms * 130);
+            ctx.beginPath();
+            ctx.moveTo(x, waveBaseY - barH);
+            ctx.lineTo(x, waveBaseY + barH);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      // 3. Continuous Segmented Gamaka Pitch Ribbon
+      const ribbonStrokeColor = state.isPlayingBack ? '#22d3ee' : '#f59e0b';
+      const ribbonGlowColor = state.isPlayingBack ? 'rgba(34, 211, 238, 0.28)' : 'rgba(245, 158, 11, 0.28)';
+
       if (state.pitchHistory.length > 1) {
         ctx.save();
         ctx.lineCap = 'round';
@@ -1544,7 +2127,7 @@
           if (seg.length === 1) {
             ctx.beginPath();
             ctx.arc(seg[0].x, seg[0].y, 2.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#f59e0b';
+            ctx.fillStyle = ribbonStrokeColor;
             ctx.fill();
             return;
           }
@@ -1554,7 +2137,7 @@
           for (let k = 1; k < seg.length; k++) {
             ctx.lineTo(seg[k].x, seg[k].y);
           }
-          ctx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
+          ctx.strokeStyle = ribbonGlowColor;
           ctx.lineWidth = 5.5;
           ctx.stroke();
 
@@ -1563,7 +2146,7 @@
           for (let k = 1; k < seg.length; k++) {
             ctx.lineTo(seg[k].x, seg[k].y);
           }
-          ctx.strokeStyle = '#f59e0b';
+          ctx.strokeStyle = ribbonStrokeColor;
           ctx.lineWidth = 2.5;
           ctx.stroke();
         });
@@ -1577,8 +2160,8 @@
 
           ctx.beginPath();
           ctx.arc(curX, curY, 5, 0, Math.PI * 2);
-          ctx.fillStyle = '#f59e0b';
-          ctx.shadowColor = '#f59e0b';
+          ctx.fillStyle = ribbonStrokeColor;
+          ctx.shadowColor = ribbonStrokeColor;
           ctx.shadowBlur = 10;
           ctx.fill();
         }
@@ -1586,7 +2169,7 @@
     }
 
     /* =========================================================================
-       10. MAIN ANIMATION & DSP LOOP (THROTTLED VIA TARGET FPS)
+       12. MAIN ANIMATION & DSP LOOP (THROTTLED VIA TARGET FPS)
        ========================================================================= */
     let lastRenderTimestamp = 0;
     let fpsTimer = 0;
@@ -1609,10 +2192,11 @@
         fpsMeterDisplay.textContent = `${state.realFps}`;
       }
 
-      if (state.isListening && analyserNode && audioBuffer) {
+      if (state.isRecording && analyserNode && audioBuffer) {
         analyserNode.getFloatTimeDomainData(audioBuffer);
         const detection = detectPitch(audioBuffer, audioContext.sampleRate);
         const now = performance.now();
+        const elapsedRecordSec = (now - state.recording.startTimeMs) / 1000;
 
         if (detection.rms > 0.0001) {
           const db = 20 * Math.log10(detection.rms);
@@ -1627,10 +2211,19 @@
         if (detection.freq > 0) {
           const swaraInfo = calculateSwaraInfo(detection.freq);
 
-          state.pitchHistory.push({ val: swaraInfo.exactSemitones });
+          state.pitchHistory.push({ val: swaraInfo.exactSemitones, rms: detection.rms });
           if (state.pitchHistory.length > state.config.historyLength) {
             state.pitchHistory.shift();
           }
+
+          state.recording.timeline.push({
+            timeSec: elapsedRecordSec,
+            exactSemitones: swaraInfo.exactSemitones,
+            rms: detection.rms,
+            freq: detection.freq,
+            clarity: detection.clarity,
+            swaraInfo: swaraInfo
+          });
 
           const detectedKey = `${swaraInfo.swaraDef.code}_${swaraInfo.sthayi}`;
           if (state.transition.pendingKey !== detectedKey) {
@@ -1645,22 +2238,33 @@
             }
           }
         } else {
-          state.pitchHistory.push({ val: null });
+          state.pitchHistory.push({ val: null, rms: detection.rms });
           if (state.pitchHistory.length > state.config.historyLength) {
             state.pitchHistory.shift();
           }
+
+          state.recording.timeline.push({
+            timeSec: elapsedRecordSec,
+            exactSemitones: null,
+            rms: detection.rms,
+            freq: -1,
+            clarity: 0,
+            swaraInfo: null
+          });
 
           if (now - state.transition.firstDetectedAt > 140) {
             resetPitchDisplays();
           }
         }
+      } else if (state.isPlayingBack) {
+        renderPlaybackFrameAtTime(recordedAudioPlayer.currentTime, false);
       }
 
       drawVisualizer();
     }
 
     /* =========================================================================
-       11. EVENT HANDLERS & SETTINGS DRAWER LOGIC
+       13. EVENT HANDLERS & SETTINGS DRAWER LOGIC
        ========================================================================= */
     function toggleSettingsDrawer(open) {
       if (open) {
@@ -1680,14 +2284,25 @@
       showToast("Advanced settings updated");
     });
 
-    micBtn.addEventListener('click', () => {
-      if (state.playback.isPlaying) {
-        stopScalePractice();
-      }
-      if (state.isListening) {
-        stopMicTracking();
+    recordBtn.addEventListener('click', () => {
+      if (state.isRecording) {
+        stopRecordingSession(true);
       } else {
-        startMicTracking();
+        startRecordingSession();
+      }
+    });
+
+    playbackBtn.addEventListener('click', () => {
+      if (state.isPlayingBack) {
+        stopTakePlayback();
+      } else {
+        startTakePlayback();
+      }
+    });
+
+    saveFileAgainBtn.addEventListener('click', () => {
+      if (state.recording.audioBlob) {
+        saveRecordedAudioFile(state.recording.audioBlob, state.recording.fileName);
       }
     });
 
@@ -1771,7 +2386,9 @@
       const val = parseInt(e.target.value, 10);
       state.config.historyLength = val;
       historyValDisplay.textContent = `${val} pts`;
-      state.pitchHistory = [];
+      if (!state.isPlayingBack) {
+        state.pitchHistory = [];
+      }
     });
 
     smoothingSlider.addEventListener('input', (e) => {
@@ -1841,11 +2458,11 @@
       toast.classList.remove('translate-y-20', 'opacity-0');
       setTimeout(() => {
         toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2500);
+      }, 2800);
     }
 
     /* =========================================================================
-       12. LIVE IN-PAGE VISITOR COUNTER (COUNTERAPI INTEGRATION)
+       14. LIVE IN-PAGE VISITOR COUNTER (COUNTERAPI INTEGRATION)
        ========================================================================= */
     async function initVisitorCounter() {
       const display = document.getElementById('visitorCountDisplay');
@@ -1864,13 +2481,12 @@
           display.textContent = '1,200+';
         }
       } catch (err) {
-        // Fallback display if offline or network blocks third-party counter
         display.textContent = '1,250+';
       }
     }
 
     /* =========================================================================
-       13. INITIALIZATION
+       15. INITIALIZATION
        ========================================================================= */
     window.addEventListener('load', () => {
       calculateTonicFrequency();
